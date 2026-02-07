@@ -1,0 +1,71 @@
+/* 1. CONFIGURACIÓN BASE */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: url("Heart.png");
+    background-size: 60px; /* Un poco más pequeño para móviles */
+    background-repeat: repeat;
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Loved by the king', cursive; /* Asegúrate de que el nombre esté entre comillas si tiene espacios */
+    
+    /* Usamos Flexbox en el body para centrar todo verticalmente sin romperlo */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* Espacio entre los bloques */
+    padding: 20px;
+}
+
+/* 2. ESTILO PARA LOS CONTENEDORES (Clase común para no repetir código) */
+.C, .T, .btn-pagina2 {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border-radius: 12px;
+    box-shadow: 0 7px 10px rgba(0,0,0,0.1);
+    color: blue;
+    text-align: center;
+    padding: 15px 20px; /* Más espacio interno para que respire el texto */
+    width: 90%; /* En móvil ocupan casi todo el ancho */
+    max-width: 400px; /* En PC no crecen demasiado */
+}
+
+/* 3. AJUSTES ESPECÍFICOS (Móvil) */
+.C {
+    font-size: 28px; /* Bajamos de 36px para que quepa bien */
+    font-weight: bold;
+    box-shadow: 0 4px 10px;
+}
+
+.T {
+    font-size: 20px; /* Bajamos de 25px */
+    font-weight: 900;
+    box-shadow: 0 4px 10px;
+}
+
+.btn-pagina2 {
+    font-size: 30px; /* Bajamos de 41px */
+    text-decoration: none;
+    font-weight: 900;
+    color: rgb(17, 0, 255);
+    display: block;
+    margin-top: 20px;
+    box-shadow: 0 4px 10px; /* En lugar de -80px que movía el botón a lugares raros */
+}
+
+/* 4. AJUSTES PARA PC (PANTALLAS GRANDES) */
+@media (min-width: 768px) {
+    body {
+        background-size: 80px;
+    }
+
+    .C { font-size: 36px; }
+    .T { font-size: 25px; }
+    .btn-pagina2 { font-size: 41px; }
+}

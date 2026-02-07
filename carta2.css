@@ -1,0 +1,95 @@
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: url("Heart.png");
+    background-size: 80px;
+    font-family: 'Loved by the King', sans-serif;
+    overflow: hidden;
+}
+
+/* LA TARJETA (El molde) */
+.PC {
+    width: 280px; 
+    height: 400px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    
+    /* CLAVE: Esto mantiene todo adentro */
+    position: relative; 
+    overflow: hidden; 
+    z-index: 5;
+}
+
+/* LA IMAGEN (Atrapada en la tarjeta) */
+.card-img {
+    background-image: url("monse\ 1.jpeg"); /* El espacio se escribe con \ o entre "" */
+    background-size: cover;
+    background-position: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Al fondo de la tarjeta */
+}
+
+/* LA CAJA NEGRA (Sticker sobre la foto) */
+.caja-t {
+    background-color: rgba(0, 0, 0, 0.8);
+    width: 90%;
+    padding: 15px;
+    border-radius: 15px;
+    
+    position: absolute;
+    bottom: 15px; /* Se pega abajo de la tarjeta */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2; /* Sobre la foto */
+    text-align: center;
+}
+
+.caja-t p {
+    color: #ff4d4d; /* Un rojo amoroso */
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.caja-t h1 {
+    color: white;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+/* BOTÓN VOLVER */
+.btn-pagina2 {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 30px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    color: blue;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.btn-pagina2:active {
+    transform: scale(0.9);
+}

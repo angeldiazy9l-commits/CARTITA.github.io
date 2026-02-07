@@ -1,0 +1,87 @@
+/* 1. CONFIGURACIÓN GLOBAL */
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Evita que la pantalla baile de lado a lado */
+}
+
+body {
+    font-family: 'Loved By The King', sans-serif;
+    background-image: url(images.jpg);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+    /* Centrado total de la card */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 2. LA TARJETA (CARD) */
+.card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-radius: 15px;
+    padding: clamp(20px, 5vw, 30px); /* Espaciado elástico */
+    width: clamp(280px, 90vw, 450px); /* Se adapta al ancho del cel */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    text-align: center;
+    
+    /* Eliminamos el position: fixed para que no flote sobre todo */
+}
+
+/* Quitamos las líneas duplicadas de font-size para que el clamp funcione */
+.card h1, .card h2 {
+    font-size: clamp(1.5rem, 6vw, 2.2rem);
+    color: rgb(0, 0, 0);
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    color: black;
+    font-weight: 900;
+    line-height: 1.4;
+}
+
+/* 3. BOTONES */
+/* He unido los estilos de los botones para que sean consistentes */
+.btn-pagina1, .btn-pagina2 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 25px;
+    border-radius: 12px;
+    color: blue;
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    text-decoration: none;
+    font-weight: 900;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    margin-top: 20px; /* Separación de la card */
+    transition: 0.3s;
+}
+
+.btn-pagina1:hover, .btn-pagina2:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(1.05);
+}
+
+/* Ajuste específico si quieres que un botón esté fijo abajo */
+@media (max-width: 600px) {
+    .btn-pagina1 {
+        position: static; /* En móvil es mejor que siga el flujo normal */
+        transform: none;
+        left: auto;
+        top: auto;
+    }
+}

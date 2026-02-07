@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTADA</title>
+    <link rel="stylesheet" href="portada.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Loved+by+the+King&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="CTN">
+        <a href="carta.html" class="btn-pagina2" onclick="sonarLink(event,'a1','carta.html')">IR A PAGINA 1</a>
+<audio id="a1" src="kiss.mp3"></audio>
+</div>
+<script>
+function sonarLink(e, id, url) {
+    e.preventDefault();   // evita irse de inmediato
+
+    const audio = document.getElementById(id);
+    audio.pause();
+    audio.currentTime = 0;
+    audio.play();
+
+    // tiempo para que suene antes de cambiar de página
+    setTimeout(() => {
+        window.location.href = url;
+    }, 600); // 600ms = se oye clarito y no se corta
+}
+</script>
+    </div>
+
+    <div class="C">
+    CARTITA PARA TI
+    </div>
+    <div class="T">la eh hecho con mucho amorcito para usted mi vida</div>
+
+    
+</body>
+</html>
